@@ -25,6 +25,7 @@ function Shell() {
   const [balanceOpen, setBalanceOpen] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [tourOpen, setTourOpen] = useState(false)
+  const [tourDone, setTourDone] = useState(true)
 
   const openAdd = useCallback(() => setTxModal({ open: true, transaction: null }), [])
   const openEdit = useCallback((transaction) => setTxModal({ open: true, transaction }), [])
@@ -53,16 +54,14 @@ function Shell() {
     window.scrollTo({ top: 0 })
   }, [activeTab, state.initialized])
 
-  // first visit: walk through the whole app once
+  // the tour is offered, never forced: the dashboard keeps a prompt until it has been seen
   useEffect(() => {
     if (!state.initialized) return
-    let seen = true
     try {
-      seen = localStorage.getItem(TOUR_KEY) === 'done'
+      setTourDone(localStorage.getItem(TOUR_KEY) === 'done')
     } catch {
-      seen = true
+      setTourDone(true)
     }
-    if (!seen) setTourOpen(true)
   }, [state.initialized])
 
   // slide each block in as it reaches the viewport
@@ -121,7 +120,13 @@ function Shell() {
 
   const screens = {
     dashboard: (
-      <Dashboard onAddExpense={openAdd} onOpenSimulator={openSimulator} onUpdateBalance={openBalance} />
+      <Dashboard
+        onAddExpense={openAdd}
+        onOpenSimulator={openSimulator}
+        onUpdateBalance={openBalance}
+        onStartTour={() => setTourOpen(true)}
+        showTour={!tourDone}
+      />
     ),
     expenses: <Expenses onAddExpense={openAdd} onEdit={openEdit} onDelete={setDeleteTarget} />,
     analytics: <Analytics />,
@@ -170,7 +175,13 @@ function Shell() {
 
       <Toast />
 
-      <Tour open={tourOpen} onClose={() => setTourOpen(false)} />
+      <Tour
+        open={tourOpen}
+        onClose={() => {
+          setTourOpen(false)
+          setTourDone(true)
+        }}
+      />
     </div>
   )
 }

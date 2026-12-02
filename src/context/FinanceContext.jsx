@@ -9,6 +9,7 @@ import {
 import { formatCurrency, todayISO, uid } from '../utils/format'
 
 const THEME_KEY = 'runway_theme'
+const BACKUP_KEY = 'runway_backup_at'
 
 function loadState() {
   try {
@@ -37,6 +38,13 @@ export function FinanceProvider({ children }) {
   const [theme, setTheme] = useState(loadTheme)
   const [toasts, setToasts] = useState([])
   const [savedAt, setSavedAt] = useState(null)
+  const [lastBackupAt, setLastBackupAt] = useState(() => {
+    try {
+      return localStorage.getItem(BACKUP_KEY)
+    } catch {
+      return null
+    }
+  })
 
   const notify = useCallback((message, tone = 'info') => {
     const id = uid('toast')
@@ -262,6 +270,13 @@ export function FinanceProvider({ children }) {
       link.click()
       link.remove()
       URL.revokeObjectURL(url)
+      const stamp = new Date().toISOString()
+      try {
+        localStorage.setItem(BACKUP_KEY, stamp)
+      } catch {
+        /* storage can be unavailable in private mode */
+      }
+      setLastBackupAt(stamp)
       notify('Backup downloaded', 'good')
     } catch {
       notify('Could not create the backup file', 'bad')
@@ -296,6 +311,7 @@ export function FinanceProvider({ children }) {
       theme,
       toggleTheme,
       savedAt,
+      lastBackupAt,
       toasts,
       notify,
       activeTab,
@@ -318,6 +334,7 @@ export function FinanceProvider({ children }) {
       theme,
       toggleTheme,
       savedAt,
+      lastBackupAt,
       toasts,
       notify,
       activeTab,

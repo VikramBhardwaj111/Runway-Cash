@@ -10,8 +10,12 @@ export default function Footer() {
           <Logo size={20} />
           <span>Runway Cash</span>
         </div>
-        <p className="footer-note">© {year} Runway Cash · Your money, your pace.</p>
-        <p className="footer-fine">Saved in this browser · no account needed</p>
+        <p className="footer-note">© {year} Runway Cash · Saved in this browser, not on a server.</p>
+        <nav className="footer-links" aria-label="Free budgeting tools">
+          <a href="./how-long-will-my-money-last.html">How long will my money last?</a>
+          <a href="./safe-to-spend-calculator.html">Safe to spend</a>
+          <a href="./privacy.html">Privacy</a>
+        </nav>
       </div>
     </footer>
   )

@@ -1,0 +1,48 @@
+{
+  "name": "Runway Cash — Daily Balance & Spending Tracker",
+  "short_name": "Runway Cash",
+  "description": "Add your balance once, log what you spend, and see exactly how many days your money lasts. No account, all data stays in your browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["finance", "productivity", "utilities"],
+  "lang": "en-IN",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Overview",
+      "short_name": "Overview",
+      "url": "./",
+      "description": "Your balance, runway and recent activity"
+    },
+    {
+      "name": "How long will my money last?",
+      "short_name": "Calculator",
+      "url": "./how-long-will-my-money-last.html",
+      "description": "A quick runway calculator"
+    }
+  ]
+}

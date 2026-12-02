@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vikrambhardwaj111.github.io/RUNWAY3/sitemap.xml

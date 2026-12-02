@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Safe-to-Spend Calculator — What Can I Spend Today?</title>
+    <meta
+      name="description"
+      content="See what you can safely spend today from the money left and the days left, and how much of today's allowance is still available. Free, no sign-up."
+    />
+    <link rel="canonical" href="https://vikrambhardwaj111.github.io/RUNWAY3/safe-to-spend-calculator.html" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Safe-to-spend calculator — what can I spend today?" />
+    <meta
+      property="og:description"
+      content="Split the money you have left across the days you have left, then subtract what you already spent today."
+    />
+    <meta property="og:url" content="https://vikrambhardwaj111.github.io/RUNWAY3/safe-to-spend-calculator.html" />
+    <meta property="og:image" content="https://vikrambhardwaj111.github.io/RUNWAY3/og.jpg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tools.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I calculate my safe daily spend?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide the money you have left by the number of days left, including today. If ₹9,000 remains and 18 days remain, your safe daily spend is ₹500. Spending that amount every day lands you exactly at zero on the final day."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does spending less today help tomorrow?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every rupee you do not spend stays in the balance, so tomorrow's allowance rises. Saving ₹150 today adds roughly ₹8 a day across 18 remaining days."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my allowance drop after a big purchase?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The allowance is the remaining balance spread over the remaining days. A large expense cuts the balance, so the same number of days now has to be covered by less money. That is the purchase's real cost in daily freedom."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="./">
+          <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#58b2ff" />
+                <stop offset="55%" stop-color="#1683f0" />
+                <stop offset="100%" stop-color="#0062c4" />
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="12" fill="url(#g1)" />
+            <path d="M15.5 13.5h17l-4.9 23.5h-7.2z" fill="#ffffff" fill-opacity="0.18" />
+            <path d="M15.5 13.5h17" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M24 18.4v3.1M24 24.9v3.1M24 31.4v2.6" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2.1" stroke-linecap="round" />
+            <circle cx="24" cy="13.5" r="2.4" fill="#a9ffbd" />
+          </svg>
+          Runway Cash
+        </a>
+        <a class="open" href="./">Open the tracker</a>
+      </header>
+
+      <main>
+        <p class="kicker">Free calculator</p>
+        <h1>What can I spend today?</h1>
+        <p class="lead">
+          A budget is only useful as a number you can check before you buy something. This is that
+          number: the money you have left, spread across the days you have left, minus whatever you
+          have already spent today.
+        </p>
+
+        <section class="calc" aria-label="Safe to spend calculator">
+          <div class="calc-grid">
+            <div class="field">
+              <label for="money">Money left</label>
+              <div class="input"><span>₹</span><input id="money" type="number" inputmode="numeric" min="0" step="100" value="9000" /></div>
+            </div>
+            <div class="field">
+              <label for="days">Days left (including today)</label>
+              <div class="input"><input id="days" type="number" inputmode="numeric" min="1" step="1" value="18" style="text-align: left" /></div>
+            </div>
+            <div class="field">
+              <label for="spent">Already spent today</label>
+              <div class="input"><span>₹</span><input id="spent" type="number" inputmode="numeric" min="0" step="10" value="0" /></div>
+            </div>
+          </div>
+
+          <div class="result">
+            <p class="result-label">Safe to spend today</p>
+            <p class="result-value" id="allowance">₹500</p>
+            <p class="result-note" id="note"></p>
+            <div class="bar" aria-hidden="true"><span id="bar" style="width: 62%"></span></div>
+          </div>
+        </section>
+
+        <a class="cta" href="./">
+          <p><strong>Tired of working this out every morning?</strong> Runway Cash recalculates it after every expense and keeps the countdown visible.</p>
+          <span class="btn">Track it automatically →</span>
+        </a>
+
+        <h2>How to use the number</h2>
+        <ol>
+          <li><strong>Check it before you spend, not after.</strong> The allowance is a ceiling for the day, not a target.</li>
+          <li><strong>Roll over what you skip.</strong> Spend ₹200 of a ₹500 allowance and the ₹300 stays in the balance, raising every remaining day slightly.</li>
+          <li><strong>Re-run it after a big purchase.</strong> The allowance only tells the truth when the balance and the days left are current.</li>
+        </ol>
+
+        <h2>Why a daily allowance works better than a monthly budget</h2>
+        <p>
+          A monthly budget tells you what you were allowed to do thirty days ago. A daily allowance
+          answers the question you actually have in the shop, on the app, at the counter. It also
+          fails in a useful way: overspend on Tuesday and Wednesday's number is visibly smaller, so
+          the correction happens while you can still act on it.
+        </p>
+        <p>
+          The trick is keeping the balance honest. If a friend pays you back or a bill lands, update
+          the balance — otherwise the allowance drifts away from reality and you stop trusting it.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <div class="faq">
+          <details open>
+            <summary>How do I calculate my safe daily spend?</summary>
+            <p>
+              Divide the money you have left by the days left, including today. ₹9,000 over 18 days
+              is ₹500 a day. Spending exactly that lands you at zero on the last day.
+            </p>
+          </details>
+          <details>
+            <summary>Does spending less today help tomorrow?</summary>
+            <p>
+              Yes. Unspent money stays in the balance, and the same number of days now shares more.
+              Saving ₹150 today adds roughly ₹8 a day across 18 remaining days.
+            </p>
+          </details>
+          <details>
+            <summary>Why does my allowance drop after a big purchase?</summary>
+            <p>
+              A large expense cuts the balance, so the remaining days must be covered by less money.
+              That reduction is the purchase's real cost in daily freedom.
+            </p>
+          </details>
+        </div>
+
+        <a class="cta" href="./how-long-will-my-money-last.html">
+          <p><strong>Start with the bigger question:</strong> how many days does your balance cover at your current pace?</p>
+          <span class="btn">Runway calculator →</span>
+        </a>
+      </main>
+
+      <footer>
+        <nav>
+          <a href="./">Runway Cash</a>
+          <a href="./how-long-will-my-money-last.html">How long will my money last?</a>
+          <a href="./privacy.html">Privacy</a>
+        </nav>
+        <p style="margin-top: 10px">© <span id="year">2026</span> Runway Cash · Your money, your pace.</p>
+      </footer>
+    </div>
+
+    <script>
+      const moneyInput = document.getElementById('money')
+      const daysInput = document.getElementById('days')
+      const spentInput = document.getElementById('spent')
+      const allowanceOut = document.getElementById('allowance')
+      const noteOut = document.getElementById('note')
+      const barOut = document.getElementById('bar')
+      document.getElementById('year').textContent = new Date().getFullYear()
+
+      const rupee = (value) => '₹' + Math.round(value).toLocaleString('en-IN')
+
+      function update() {
+        const money = Math.max(0, Number(moneyInput.value) || 0)
+        const days = Math.max(1, Math.round(Number(daysInput.value) || 1))
+        const spent = Math.max(0, Number(spentInput.value) || 0)
+
+        const allowance = money / days
+        const leftToday = Math.max(0, allowance - spent)
+        const pacing = allowance > 0 ? Math.min(1, spent / allowance) : 0
+
+        allowanceOut.textContent = rupee(leftToday)
+        if (leftToday <= 0 && allowance > 0) {
+          noteOut.textContent = `Today’s ${rupee(allowance)} allowance is used up. Tomorrow starts at ${rupee(money / days)} again — no need to catch up today.`
+          noteOut.classList.add('bad')
+        } else {
+          noteOut.textContent = `${rupee(money)} over ${days} days is ${rupee(allowance)} a day. You have spent ${rupee(spent)} today, leaving ${rupee(leftToday)}.`
+          noteOut.classList.remove('bad')
+        }
+        barOut.style.width = `${Math.max(4, Math.min(100, (1 - pacing) * 100))}%`
+      }
+
+      moneyInput.addEventListener('input', update)
+      daysInput.addEventListener('input', update)
+      spentInput.addEventListener('input', update)
+      update()
+    </script>
+  </body>
+</html>

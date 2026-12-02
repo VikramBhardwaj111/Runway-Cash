@@ -1,27 +1,56 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import {
   AlertCircle,
   AlertTriangle,
   ChevronRight,
-  CircleHelp,
+  Compass,
+  Download,
   Gauge,
   Plus,
   Receipt,
+  Share2,
   ShieldCheck,
   Sparkles,
   TrendingDown,
   Wallet,
+  X,
 } from 'lucide-react'
 import { useFinance } from '../context/useFinance'
 import { buildSeries, sortTransactions } from '../utils/finance'
 import { formatCurrency, formatDate } from '../utils/format'
+import ShareCard from './ShareCard'
 import TrajectoryChart from './TrajectoryChart'
 import TransactionRow from './TransactionRow'
 
 const INSIGHT_ICONS = { good: ShieldCheck, warn: AlertTriangle, bad: AlertCircle, info: Sparkles }
+const BACKUP_PROMPT_KEY = 'runway_backup_prompt_v1'
 
-export default function Dashboard({ onAddExpense, onOpenSimulator, onUpdateBalance }) {
-  const { financials, state, setActiveTab } = useFinance()
+export default function Dashboard({
+  onAddExpense,
+  onOpenSimulator,
+  onUpdateBalance,
+  onStartTour,
+  showTour,
+}) {
+  const { financials, state, setActiveTab, exportData } = useFinance()
+  const [shareOpen, setShareOpen] = useState(false)
+  const [backupDismissed, setBackupDismissed] = useState(() => {
+    try {
+      return localStorage.getItem(BACKUP_PROMPT_KEY) === 'done'
+    } catch {
+      return true
+    }
+  })
+  const showBackupPrompt = state.transactions.length >= 3 && !backupDismissed
+
+  const dismissBackupPrompt = () => {
+    setBackupDismissed(true)
+    try {
+      localStorage.setItem(BACKUP_PROMPT_KEY, 'done')
+    } catch {
+      /* storage can be unavailable in private mode */
+    }
+  }
   const series = useMemo(() => buildSeries(state), [state])
   const recent = useMemo(
     () => sortTransactions(state.transactions.filter((tx) => tx.type !== 'saving')).slice(0, 5),
@@ -83,6 +112,16 @@ export default function Dashboard({ onAddExpense, onOpenSimulator, onUpdateBalan
             Can I afford it?
             <ChevronRight size={14} />
           </button>
+          <button type="button" className="btn btn-link" onClick={() => setShareOpen(true)}>
+            <Share2 size={14} />
+            Share my runway
+          </button>
+          {showTour ? (
+            <button type="button" className="btn btn-link hero-tour" onClick={onStartTour}>
+              <Compass size={14} />
+              Take the 30-second tour
+            </button>
+          ) : null}
         </div>
 
         <button type="button" className="hero-update" onClick={onUpdateBalance}>
@@ -114,6 +153,32 @@ export default function Dashboard({ onAddExpense, onOpenSimulator, onUpdateBalan
           <span className="spec-label">{financials.health.grade} health</span>
         </div>
       </section>
+
+      {showBackupPrompt ? (
+        <div className="nudge">
+          <span className="nudge-icon">
+            <Download size={15} />
+          </span>
+          <div className="nudge-copy">
+            <strong>Keep a copy of this runway</strong>
+            <span>
+              Everything lives in this browser. One backup file means a cleared cache can’t take it
+              away.
+            </span>
+          </div>
+          <button type="button" className="btn btn-soft btn-sm" onClick={exportData}>
+            Download backup
+          </button>
+          <button
+            type="button"
+            className="icon-btn nudge-close"
+            onClick={dismissBackupPrompt}
+            aria-label="Dismiss backup reminder"
+          >
+            <X size={14} />
+          </button>
+        </div>
+      ) : null}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 26 }}>
         <div className="grid grid-2">
@@ -310,6 +375,8 @@ export default function Dashboard({ onAddExpense, onOpenSimulator, onUpdateBalan
         Runway Cash keeps everything in this browser. <TrendingDown size={12} style={{ verticalAlign: '-2px', margin: '0 4px' }} />
         Nothing leaves your device.
       </p>
+
+      <ShareCard open={shareOpen} onClose={() => setShareOpen(false)} />
     </div>
   )
 }

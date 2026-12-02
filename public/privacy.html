@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy — Runway Cash</title>
+    <meta
+      name="description"
+      content="Runway Cash stores your balance and expenses in your own browser. There is no account, no server copy, and no analytics profile of your money."
+    />
+    <link rel="canonical" href="https://vikrambhardwaj111.github.io/RUNWAY3/privacy.html" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Privacy — Runway Cash" />
+    <meta property="og:description" content="No account, no server copy, no tracking of your money." />
+    <meta property="og:url" content="https://vikrambhardwaj111.github.io/RUNWAY3/privacy.html" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tools.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="./">
+          <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#58b2ff" />
+                <stop offset="55%" stop-color="#1683f0" />
+                <stop offset="100%" stop-color="#0062c4" />
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="12" fill="url(#g1)" />
+            <path d="M15.5 13.5h17l-4.9 23.5h-7.2z" fill="#ffffff" fill-opacity="0.18" />
+            <path d="M15.5 13.5h17" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M24 18.4v3.1M24 24.9v3.1M24 31.4v2.6" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2.1" stroke-linecap="round" />
+            <circle cx="24" cy="13.5" r="2.4" fill="#a9ffbd" />
+          </svg>
+          Runway Cash
+        </a>
+        <a class="open" href="./">Open the tracker</a>
+      </header>
+
+      <main>
+        <p class="kicker">Privacy</p>
+        <h1>Your money stays on your device.</h1>
+        <p class="lead">
+          Runway Cash is a static web app. There is no account, no login, and no database holding
+          your balance. Everything you type is saved in your own browser’s local storage.
+        </p>
+
+        <h2>What is stored, and where</h2>
+        <ul>
+          <li><strong>Your balance, runway length and expenses</strong> are saved in this browser, on this device, under the key <code>runway_state_v1</code>.</li>
+          <li><strong>Your theme choice</strong> is saved under <code>runway_theme</code>, and whether you have seen the tour under <code>runway_tour_v1</code>.</li>
+          <li><strong>Nothing is uploaded.</strong> The app has no API, no account system and no server-side copy of your data.</li>
+        </ul>
+
+        <h2>What is not collected</h2>
+        <p>
+          There is no analytics script, no advertising pixel, no session recording and no profile of
+          your spending. We cannot see your balance, your categories or how often you use the app.
+        </p>
+
+        <h2>Backups are in your hands</h2>
+        <p>
+          Settings can export a JSON file with everything, and restore it on any device. That file is
+          the only copy that leaves your browser, and only when you download or share it yourself.
+          Clearing your browser data, or using private browsing, removes the app’s saved state — keep
+          a backup if the numbers matter to you.
+        </p>
+
+        <h2>Third parties</h2>
+        <p>
+          The app loads the Inter typeface from Google Fonts, which receives the request for the font
+          file. Nothing about your money is included in that request. The site is served as static
+          files by its host, which may keep standard access logs (IP address, user agent) as any web
+          server does.
+        </p>
+
+        <h2>Sharing a card</h2>
+        <p>
+          The share card shows only the days left and the percentage of money remaining. It contains
+          no rupee amounts and no expense details. It is created on your device and is sent only if
+          you choose to share it.
+        </p>
+
+        <p style="margin-top: 22px; color: var(--text-3); font-size: 12.5px">
+          Last updated <span id="year">2026</span>. Questions? Open an issue on the project repository.
+        </p>
+
+        <a class="cta" href="./">
+          <p><strong>Ready to see your runway?</strong> Add one number and the countdown starts.</p>
+          <span class="btn">Open Runway Cash →</span>
+        </a>
+      </main>
+
+      <footer>
+        <nav>
+          <a href="./">Runway Cash</a>
+          <a href="./how-long-will-my-money-last.html">How long will my money last?</a>
+          <a href="./safe-to-spend-calculator.html">Safe-to-spend calculator</a>
+        </nav>
+        <p style="margin-top: 10px">© <span id="year2">2026</span> Runway Cash · Your money, your pace.</p>
+      </footer>
+    </div>
+    <script>
+      const year = new Date().getFullYear()
+      document.getElementById('year').textContent = year
+      document.getElementById('year2').textContent = year
+    </script>
+  </body>
+</html>

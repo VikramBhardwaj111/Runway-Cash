@@ -17,6 +17,7 @@ export default function Settings({ onUpdateBalance, onStartTour }) {
     theme,
     toggleTheme,
     savedAt,
+    lastBackupAt,
   } = useFinance()
 
   const [balance, setBalance] = useState(String(state.balance))
@@ -285,7 +286,12 @@ export default function Settings({ onUpdateBalance, onStartTour }) {
           <div className="setting-row">
             <div>
               <div className="setting-title">Backup</div>
-              <div className="setting-sub">Download a JSON file with your balance, runway settings and every entry.</div>
+              <div className="setting-sub">
+                Download a JSON file with your balance, runway settings and every entry.
+                {lastBackupAt
+                  ? ` Last backup ${new Date(lastBackupAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} at ${new Date(lastBackupAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}.`
+                  : ' No backup yet — this is the only copy.'}
+              </div>
             </div>
             <button type="button" className="btn btn-soft btn-sm" onClick={exportData}>
               <Download size={14} />

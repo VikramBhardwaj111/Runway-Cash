@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How Long Will My Money Last? Free Runway Calculator</title>
+    <meta
+      name="description"
+      content="Enter the money you have and what you spend in a day to see how many days your runway lasts and the exact date it runs out. Free, no sign-up."
+    />
+    <link rel="canonical" href="https://vikrambhardwaj111.github.io/RUNWAY3/how-long-will-my-money-last.html" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How long will my money last? Free runway calculator" />
+    <meta
+      property="og:description"
+      content="Work out your personal runway in seconds: days left, the date it runs out, and the daily spend that makes it last."
+    />
+    <meta property="og:url" content="https://vikrambhardwaj111.github.io/RUNWAY3/how-long-will-my-money-last.html" />
+    <meta property="og:image" content="https://vikrambhardwaj111.github.io/RUNWAY3/og.jpg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tools.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate how long money will last?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide the money you have by your average daily spend. If you have ₹15,000 and spend ₹500 a day, your runway is 30 days. Subtract any regular bills first so the daily figure reflects what is actually discretionary."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I use my average spend or my planned spend?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use your real average from the last two to four weeks. A planned figure usually looks better than reality; the runway is only useful if the daily number is honest. If spending varies a lot, use the higher end to stay safe."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a safe daily spend?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is the money left divided by the days left. Spending that amount each day lands you exactly at zero on the last day. Anything above it shortens the runway, anything below it extends it."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="./">
+          <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#58b2ff" />
+                <stop offset="55%" stop-color="#1683f0" />
+                <stop offset="100%" stop-color="#0062c4" />
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="12" fill="url(#g1)" />
+            <path d="M15.5 13.5h17l-4.9 23.5h-7.2z" fill="#ffffff" fill-opacity="0.18" />
+            <path d="M15.5 13.5h17" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M24 18.4v3.1M24 24.9v3.1M24 31.4v2.6" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2.1" stroke-linecap="round" />
+            <circle cx="24" cy="13.5" r="2.4" fill="#a9ffbd" />
+          </svg>
+          Runway Cash
+        </a>
+        <a class="open" href="./">Open the tracker</a>
+      </header>
+
+      <main>
+        <p class="kicker">Free calculator</p>
+        <h1>How long will my money last?</h1>
+        <p class="lead">
+          Your runway is the number of days your balance covers at your current pace. Put in two
+          numbers and see the days left, the date the money runs out, and what a safer daily spend
+          would buy you.
+        </p>
+
+        <section class="calc" aria-label="Runway calculator">
+          <div class="calc-grid">
+            <div class="field">
+              <label for="money">Money available</label>
+              <div class="input"><span>₹</span><input id="money" type="number" inputmode="numeric" min="0" step="100" value="15000" /></div>
+            </div>
+            <div class="field">
+              <label for="daily">Average spend per day</label>
+              <div class="input"><span>₹</span><input id="daily" type="number" inputmode="numeric" min="1" step="50" value="500" /></div>
+            </div>
+          </div>
+
+          <div class="result">
+            <p class="result-label">Your runway</p>
+            <p class="result-value" id="days">30 days</p>
+            <p class="result-note" id="note"></p>
+            <div class="bar" aria-hidden="true"><span id="bar" style="width: 62%"></span></div>
+          </div>
+        </section>
+
+        <a class="cta" href="./">
+          <p><strong>Want this number to update itself?</strong> Runway Cash keeps a live countdown from your real spending — private, free, no account.</p>
+          <span class="btn">Start my runway →</span>
+        </a>
+
+        <h2>How the runway is calculated</h2>
+        <p>
+          The maths is one division: <strong>days = money ÷ daily spend</strong>. What makes a runway
+          useful is honesty about the daily figure. Most people budget for the month, forget the
+          annual insurance renewal, and then wonder why day 22 feels tight.
+        </p>
+        <ul>
+          <li><strong>Count only money you can actually spend.</strong> Leave out a fixed deposit you will not break, or credit you have not drawn.</li>
+          <li><strong>Take out bills that are already committed.</strong> Rent, EMIs, subscriptions and utilities are not discretionary; removing them first gives a truer daily allowance.</li>
+          <li><strong>Use a real average, not a hope.</strong> Two to four weeks of actual spending beats a plan you have never kept.</li>
+        </ul>
+
+        <h2>Turn the runway into a daily allowance</h2>
+        <p>
+          A runway feels abstract until it becomes one number you can check before lunch: the amount
+          you can spend today and still land on zero on the last day. That figure changes as you
+          spend, which is why a calculator gets you started but a tracker keeps you honest.
+        </p>
+        <ol>
+          <li>Work out the days left in the period you are covering.</li>
+          <li>Divide the money left by those days — that is today’s safe spend.</li>
+          <li>Log what you spend; tomorrow’s number adjusts automatically.</li>
+        </ol>
+
+        <h2>Questions people ask</h2>
+        <div class="faq">
+          <details open>
+            <summary>How do you calculate how long money will last?</summary>
+            <p>
+              Divide the money you have by your average daily spend. ₹15,000 at ₹500 a day is 30
+              days. Subtract regular bills first so the daily figure reflects discretionary spending.
+            </p>
+          </details>
+          <details>
+            <summary>Should I use my average spend or my planned spend?</summary>
+            <p>
+              Your real average from the last two to four weeks. A planned figure usually looks
+              better than reality, and the runway is only useful if the daily number is honest.
+            </p>
+          </details>
+          <details>
+            <summary>What is a safe daily spend?</summary>
+            <p>
+              Money left divided by days left. Spending exactly that each day lands you at zero on
+              the last day; more shortens the runway, less extends it.
+            </p>
+          </details>
+        </div>
+
+        <a class="cta" href="./">
+          <p><strong>Next:</strong> work out what you can spend today without touching tomorrow.</p>
+          <span class="btn">Safe-to-spend calculator →</span>
+        </a>
+      </main>
+
+      <footer>
+        <nav>
+          <a href="./">Runway Cash</a>
+          <a href="./safe-to-spend-calculator.html">Safe-to-spend calculator</a>
+          <a href="./privacy.html">Privacy</a>
+        </nav>
+        <p style="margin-top: 10px">© <span id="year">2026</span> Runway Cash · Your money, your pace.</p>
+      </footer>
+    </div>
+
+    <script>
+      const moneyInput = document.getElementById('money')
+      const dailyInput = document.getElementById('daily')
+      const daysOut = document.getElementById('days')
+      const noteOut = document.getElementById('note')
+      const barOut = document.getElementById('bar')
+      document.getElementById('year').textContent = new Date().getFullYear()
+
+      const rupee = (value) => '₹' + Math.round(value).toLocaleString('en-IN')
+
+      function update() {
+        const money = Math.max(0, Number(moneyInput.value) || 0)
+        const daily = Math.max(0, Number(dailyInput.value) || 0)
+
+        if (!money || !daily) {
+          daysOut.textContent = '—'
+          noteOut.textContent = 'Add both numbers to see your runway.'
+          noteOut.classList.remove('bad')
+          barOut.style.width = '0%'
+          return
+        }
+
+        const days = Math.floor(money / daily)
+        const end = new Date()
+        end.setDate(end.getDate() + days)
+        const months = money / daily / 30.44
+        const monthsText = months >= 1 ? `about ${months.toFixed(1)} months` : 'under a month'
+
+        daysOut.textContent = `${days} ${days === 1 ? 'day' : 'days'}`
+        noteOut.textContent = `At ${rupee(daily)} a day, ${rupee(money)} lasts until ${end.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })} — ${monthsText}.`
+        noteOut.classList.toggle('bad', days < 7)
+        barOut.style.width = `${Math.max(4, Math.min(100, days))}%`
+      }
+
+      moneyInput.addEventListener('input', update)
+      dailyInput.addEventListener('input', update)
+      update()
+    </script>
+  </body>
+</html>
