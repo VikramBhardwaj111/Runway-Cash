@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowRight, X } from 'lucide-react'
-import { useFinance } from '../context/useFinance'
+import { useFinance } from '../../context/useFinance.js'
 
 export const TOUR_KEY = 'runway_tour_v1'
 

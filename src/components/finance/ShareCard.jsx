@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Copy, Download, Share2 } from 'lucide-react'
-import Modal from './Modal'
-import { useFinance } from '../context/useFinance'
+import Modal from '../ui/Modal.jsx'
+import { useFinance } from '../../context/useFinance.js'
 
 const SIZE = 1080
 const FONT = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'

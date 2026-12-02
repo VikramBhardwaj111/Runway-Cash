@@ -1,4 +1,4 @@
-import Modal from './Modal'
+import Modal from './Modal.jsx'
 
 export default function ConfirmDialog({ open, title, message, confirmLabel = 'Confirm', onConfirm, onCancel }) {
   return (

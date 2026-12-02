@@ -1,23 +1,27 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
-import { FinanceProvider } from './context/FinanceContext'
-import { useFinance } from './context/useFinance'
-import Onboarding from './components/Onboarding'
-import GlobalNav from './components/GlobalNav'
-import LocalNav from './components/LocalNav'
-import Dashboard from './components/Dashboard'
-import Expenses from './components/Expenses'
-import Analytics from './components/Analytics'
-import Savings from './components/Savings'
-import Simulator from './components/Simulator'
-import Settings from './components/Settings'
-import TransactionModal from './components/TransactionModal'
-import BalanceModal from './components/BalanceModal'
-import ConfirmDialog from './components/ConfirmDialog'
-import Toast from './components/Toast'
-import Tour, { TOUR_KEY } from './components/Tour'
-import Footer from './components/Footer'
-import Intro from './components/Intro'
-import { formatCurrency } from './utils/format'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react'
+import { FinanceProvider } from './context/FinanceContext.jsx'
+import { useFinance } from './context/useFinance.js'
+import Onboarding from './pages/Onboarding.jsx'
+import GlobalNav from './components/layout/GlobalNav.jsx'
+import LocalNav from './components/layout/LocalNav.jsx'
+import Dashboard from './pages/Dashboard.jsx'
+import TransactionModal from './components/finance/TransactionModal.jsx'
+import BalanceModal from './components/finance/BalanceModal.jsx'
+import ConfirmDialog from './components/ui/ConfirmDialog.jsx'
+import Toast from './components/ui/Toast.jsx'
+import Tour, { TOUR_KEY } from './components/tour/Tour.jsx'
+import Footer from './components/layout/Footer.jsx'
+import Intro from './components/layout/Intro.jsx'
+import { formatCurrency } from './utils/format.js'
+import { PAGE_LOADERS } from './pages/loadPage.js'
+
+// Only the dashboard is needed for the first paint. The other rooms are fetched
+// in the background as soon as the browser is idle, so switching to them is instant.
+const Expenses = lazy(PAGE_LOADERS.expenses)
+const Analytics = lazy(PAGE_LOADERS.analytics)
+const Savings = lazy(PAGE_LOADERS.savings)
+const Simulator = lazy(PAGE_LOADERS.simulator)
+const Settings = lazy(PAGE_LOADERS.settings)
 
 function Shell() {
   const { state, activeTab, setActiveTab, deleteTransaction } = useFinance()
@@ -53,6 +57,24 @@ function Shell() {
   useEffect(() => {
     window.scrollTo({ top: 0 })
   }, [activeTab, state.initialized])
+
+  // Warm the other screens while the browser is idle: no work competes with the first paint.
+  useEffect(() => {
+    const warm = () => {
+      Object.values(PAGE_LOADERS).forEach((load) => load())
+    }
+    let idleId
+    let timerId
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(warm, { timeout: 2000 })
+    } else {
+      timerId = window.setTimeout(warm, 1200)
+    }
+    return () => {
+      if (idleId) window.cancelIdleCallback(idleId)
+      if (timerId) window.clearTimeout(timerId)
+    }
+  }, [])
 
   // the tour is offered, never forced: the dashboard keeps a prompt until it has been seen
   useEffect(() => {
@@ -142,7 +164,7 @@ function Shell() {
 
       <main className="content" id="main-content">
         <div key={activeTab} className="page-swap">
-          {screens[activeTab] || screens.dashboard}
+          <Suspense fallback={null}>{screens[activeTab] || screens.dashboard}</Suspense>
         </div>
       </main>
 

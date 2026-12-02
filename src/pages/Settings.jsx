@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Download, Moon, RotateCcw, Sun, Upload, Wallet } from 'lucide-react'
-import { RUNWAY_CASH_PRESETS } from '../data/constants'
-import { useFinance } from '../context/useFinance'
-import { formatCurrency, formatLongDate } from '../utils/format'
-import ConfirmDialog from './ConfirmDialog'
+import { RUNWAY_CASH_PRESETS } from '../data/constants.js'
+import { useFinance } from '../context/useFinance.js'
+import { formatCurrency, formatLongDate } from '../utils/format.js'
+import ConfirmDialog from '../components/ui/ConfirmDialog.jsx'
 
 export default function Settings({ onUpdateBalance, onStartTour }) {
   const {

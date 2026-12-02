@@ -1,4 +1,4 @@
-import Logo from './Logo'
+import Logo from '../ui/Logo.jsx'
 
 export default function Footer() {
   const year = new Date().getFullYear()

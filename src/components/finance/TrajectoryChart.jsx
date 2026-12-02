@@ -7,9 +7,9 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { useFinance } from '../context/useFinance'
-import { chartColors } from '../utils/chartTheme'
-import { formatCompactCurrency, formatCurrency } from '../utils/format'
+import { useFinance } from '../../context/useFinance.js'
+import { chartColors } from '../../utils/chartTheme.js'
+import { formatCompactCurrency, formatCurrency } from '../../utils/format.js'
 
 function TrajectoryTooltip({ active, payload }) {
   if (!active || !payload || !payload.length) return null

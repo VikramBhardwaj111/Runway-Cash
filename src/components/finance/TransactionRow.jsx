@@ -1,8 +1,9 @@
+import { memo } from 'react'
 import { ArrowDownLeft, Pencil, Trash2 } from 'lucide-react'
-import { getCategory } from '../data/constants'
-import { formatCurrency, relativeDay } from '../utils/format'
+import { getCategory } from '../../data/constants.js'
+import { formatCurrency, relativeDay } from '../../utils/format.js'
 
-export default function TransactionRow({ tx, onEdit, onDelete }) {
+function TransactionRow({ tx, onEdit, onDelete }) {
   const isIncome = tx.type === 'income'
   const category = getCategory(tx.category)
   const Icon = isIncome ? ArrowDownLeft : category.icon
@@ -68,3 +69,5 @@ export default function TransactionRow({ tx, onEdit, onDelete }) {
     </div>
   )
 }
+
+export default memo(TransactionRow)

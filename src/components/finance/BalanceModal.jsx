@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
-import Modal from './Modal'
-import { useFinance } from '../context/useFinance'
-import { formatCurrency } from '../utils/format'
+import Modal from '../ui/Modal.jsx'
+import { useFinance } from '../../context/useFinance.js'
+import { formatCurrency } from '../../utils/format.js'
 
 export default function BalanceModal({ open, onClose }) {
   const { financials, updateBalance } = useFinance()

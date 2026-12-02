@@ -2,7 +2,7 @@
 // The model: you add funds once (plus optional later top-ups), then log what you spend.
 // Everything else (days left, safe daily spend, projected balance, health) is derived.
 
-import { getCategory } from '../data/constants'
+import { getCategory } from '../data/constants.js'
 import {
   addDays,
   daysBetween,
@@ -10,7 +10,7 @@ import {
   parseISODate,
   todayISO,
   weekdayShort,
-} from './format'
+} from './format.js'
 
 export const STORAGE_KEY = 'runway_state_v1'
 

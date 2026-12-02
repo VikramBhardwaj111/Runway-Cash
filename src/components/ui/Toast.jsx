@@ -1,5 +1,5 @@
 import { AlertTriangle, CheckCircle2, Info, XCircle } from 'lucide-react'
-import { useFinance } from '../context/useFinance'
+import { useFinance } from '../../context/useFinance.js'
 
 const ICONS = {
   good: CheckCircle2,

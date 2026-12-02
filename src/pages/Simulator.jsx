@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import { ArrowRight, HelpCircle, ShieldCheck, TriangleAlert } from 'lucide-react'
-import { CATEGORIES, DEFAULT_CATEGORY, QUICK_AMOUNTS, getCategory } from '../data/constants'
-import { useFinance } from '../context/useFinance'
-import { simulatePurchase } from '../utils/finance'
-import { formatCurrency, todayISO } from '../utils/format'
+import { CATEGORIES, DEFAULT_CATEGORY, QUICK_AMOUNTS, getCategory } from '../data/constants.js'
+import { useFinance } from '../context/useFinance.js'
+import { simulatePurchase } from '../utils/finance.js'
+import { formatCurrency, todayISO } from '../utils/format.js'
 
 function formatDelta(value, money) {
   const rounded = Math.round(value)

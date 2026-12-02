@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, PiggyBank, Trash2 } from 'lucide-react'
-import { useFinance } from '../context/useFinance'
-import { formatCurrency, relativeDay } from '../utils/format'
+import { useFinance } from '../context/useFinance.js'
+import { formatCurrency, relativeDay } from '../utils/format.js'
 
 export default function Savings({ onDelete }) {
   const { financials, addSaving } = useFinance()

@@ -13,11 +13,11 @@ import {
   YAxis,
 } from 'recharts'
 import { ChartPie, Inbox } from 'lucide-react'
-import { useFinance } from '../context/useFinance'
-import { buildDailyBars, buildSeries } from '../utils/finance'
-import { chartColors } from '../utils/chartTheme'
-import { formatCompactCurrency, formatCurrency, formatDate } from '../utils/format'
-import TrajectoryChart from './TrajectoryChart'
+import { useFinance } from '../context/useFinance.js'
+import { buildDailyBars, buildSeries } from '../utils/finance.js'
+import { chartColors } from '../utils/chartTheme.js'
+import { formatCompactCurrency, formatCurrency, formatDate } from '../utils/format.js'
+import TrajectoryChart from '../components/finance/TrajectoryChart.jsx'
 
 function DailyTooltip({ active, payload }) {
   if (!active || !payload || !payload.length) return null

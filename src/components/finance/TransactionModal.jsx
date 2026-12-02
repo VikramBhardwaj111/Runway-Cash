@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Trash2 } from 'lucide-react'
-import Modal from './Modal'
-import { CATEGORIES, DEFAULT_CATEGORY, getCategory } from '../data/constants'
-import { useFinance } from '../context/useFinance'
-import { todayISO } from '../utils/format'
+import Modal from '../ui/Modal.jsx'
+import { CATEGORIES, DEFAULT_CATEGORY, getCategory } from '../../data/constants.js'
+import { useFinance } from '../../context/useFinance.js'
+import { todayISO } from '../../utils/format.js'
 
 const emptyForm = {
   type: 'expense',

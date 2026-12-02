@@ -1,7 +1,7 @@
 import { Moon, Sun } from 'lucide-react'
-import Logo from './Logo'
-import { useFinance } from '../context/useFinance'
-import { formatCurrency } from '../utils/format'
+import Logo from '../ui/Logo.jsx'
+import { useFinance } from '../../context/useFinance.js'
+import { formatCurrency } from '../../utils/format.js'
 
 export default function GlobalNav({ onUpdateBalance }) {
   const { setActiveTab, financials, theme, toggleTheme } = useFinance()

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { Plus } from 'lucide-react'
-import { NAV_ITEMS } from '../data/navigation'
-import { useFinance } from '../context/useFinance'
+import { NAV_ITEMS } from '../../data/navigation.js'
+import { useFinance } from '../../context/useFinance.js'
+import { prefetchPage } from '../../pages/loadPage.js'
 
 export default function LocalNav({ onAddExpense }) {
   const { activeTab, setActiveTab } = useFinance()
@@ -44,6 +45,9 @@ export default function LocalNav({ onAddExpense }) {
                 className={`localnav-item ${isActive ? 'is-active' : ''}`}
                 aria-current={isActive ? 'page' : undefined}
                 onClick={() => setActiveTab(item.id)}
+                onPointerEnter={() => prefetchPage(item.id)}
+                onPointerDown={() => prefetchPage(item.id)}
+                onFocus={() => prefetchPage(item.id)}
               >
                 {item.label}
               </button>

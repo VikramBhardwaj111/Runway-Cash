@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { ArrowRight, ChevronDown, LineChart, Sparkles, Target } from 'lucide-react'
-import { RUNWAY_CASH_PRESETS } from '../data/constants'
-import { useFinance } from '../context/useFinance'
-import Logo from './Logo'
-import { formatCompactCurrency, formatCurrency, todayISO } from '../utils/format'
+import { RUNWAY_CASH_PRESETS } from '../data/constants.js'
+import { useFinance } from '../context/useFinance.js'
+import Logo from '../components/ui/Logo.jsx'
+import { formatCompactCurrency, formatCurrency, todayISO } from '../utils/format.js'
 
 const STARTING_AMOUNTS = [2000, 5000, 10000, 25000]
 

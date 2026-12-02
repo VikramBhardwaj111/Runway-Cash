@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import Logo from './Logo'
+import Logo from '../ui/Logo.jsx'
 
 export default function Intro() {
   const [playing, setPlaying] = useState(() => {

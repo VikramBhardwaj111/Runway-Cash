@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { FinanceContext } from './financeContextDef'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { FinanceContext } from './financeContextDef.js'
 import {
   STORAGE_KEY,
   calculateFinancials,
   createEmptyState,
   normalizeState,
-} from '../utils/finance'
-import { formatCurrency, todayISO, uid } from '../utils/format'
+} from '../utils/finance.js'
+import { formatCurrency, todayISO, uid } from '../utils/format.js'
 
 const THEME_KEY = 'runway_theme'
 const BACKUP_KEY = 'runway_backup_at'
@@ -38,6 +38,8 @@ export function FinanceProvider({ children }) {
   const [theme, setTheme] = useState(loadTheme)
   const [toasts, setToasts] = useState([])
   const [savedAt, setSavedAt] = useState(null)
+  const savedAtRef = useRef(null)
+  const savedAtTimer = useRef(null)
   const [lastBackupAt, setLastBackupAt] = useState(() => {
     try {
       return localStorage.getItem(BACKUP_KEY)
@@ -66,11 +68,26 @@ export function FinanceProvider({ children }) {
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
-      setSavedAt(new Date().toISOString())
+      savedAtRef.current = new Date().toISOString()
     } catch {
       /* ignore quota errors */
+      return
     }
+    // The timestamp is only shown in Settings. Updating it at most every couple of
+    // seconds avoids a second full render after every single change.
+    if (savedAtTimer.current) return
+    savedAtTimer.current = window.setTimeout(() => {
+      savedAtTimer.current = null
+      setSavedAt(savedAtRef.current)
+    }, 2000)
   }, [state])
+
+  useEffect(
+    () => () => {
+      if (savedAtTimer.current) window.clearTimeout(savedAtTimer.current)
+    },
+    []
+  )
 
   const financials = useMemo(() => calculateFinancials(state), [state])
 

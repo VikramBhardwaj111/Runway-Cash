@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Inbox, Plus, Search } from 'lucide-react'
-import { CATEGORIES, getCategory } from '../data/constants'
-import { useFinance } from '../context/useFinance'
-import { sortTransactions } from '../utils/finance'
-import { formatCurrency } from '../utils/format'
-import TransactionRow from './TransactionRow'
+import { CATEGORIES, getCategory } from '../data/constants.js'
+import { useFinance } from '../context/useFinance.js'
+import { sortTransactions } from '../utils/finance.js'
+import { formatCurrency } from '../utils/format.js'
+import TransactionRow from '../components/finance/TransactionRow.jsx'
 
 export default function Expenses({ onAddExpense, onEdit, onDelete }) {
   const { state, financials } = useFinance()

@@ -15,12 +15,12 @@ import {
   Wallet,
   X,
 } from 'lucide-react'
-import { useFinance } from '../context/useFinance'
-import { buildSeries, sortTransactions } from '../utils/finance'
-import { formatCurrency, formatDate } from '../utils/format'
-import ShareCard from './ShareCard'
-import TrajectoryChart from './TrajectoryChart'
-import TransactionRow from './TransactionRow'
+import { useFinance } from '../context/useFinance.js'
+import { buildSeries, sortTransactions } from '../utils/finance.js'
+import { formatCurrency, formatDate } from '../utils/format.js'
+import ShareCard from '../components/finance/ShareCard.jsx'
+import TrajectoryChart from '../components/finance/TrajectoryChart.jsx'
+import TransactionRow from '../components/finance/TransactionRow.jsx'
 
 const INSIGHT_ICONS = { good: ShieldCheck, warn: AlertTriangle, bad: AlertCircle, info: Sparkles }
 const BACKUP_PROMPT_KEY = 'runway_backup_prompt_v1'
