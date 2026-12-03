@@ -3780,46 +3780,6 @@ body,
   padding-bottom: clamp(22px, 3vw, 40px);
 }
 
-/* ---- android app badge (bottom-left corner) ---- */
-
-.getapp {
-  position: fixed;
-  left: 18px;
-  bottom: calc(18px + env(safe-area-inset-bottom));
-  z-index: 90;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 40px;
-  padding: 0 14px 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--tooltip-bg);
-  backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: var(--shadow-pop);
-  color: var(--text);
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  transition:
-    transform 0.22s var(--ease-glide),
-    border-color 0.22s ease;
-}
-
-.getapp svg {
-  color: var(--accent);
-}
-
-.getapp:hover {
-  transform: translateY(-1px);
-  border-color: var(--tooltip-border);
-}
-
-.getapp:active {
-  transform: scale(0.97);
-}
-
 @media (max-width: 760px) {
   .footer-inner {
     flex-direction: column;

@@ -68,9 +68,8 @@ bun run preview  # serve the production build
 
 ## Android app
 
-`public/runway-cash.apk` is Runway Cash as an Android app: a small native shell with the built
-web app (and this same storage) bundled inside, so it works offline and keeps your data on the
-phone. The site links to it from the bottom-left corner button.
+The Android app source lives in `android/`. Its APK is generated locally under `android/build/`
+and is not committed or served from the website.
 
 ```bash
 # needs JDK 17+ and an Android SDK with platforms;android-34 + build-tools;34.0.0
@@ -78,7 +77,7 @@ JAVA_HOME=/path/to/jdk ANDROID_SDK_ROOT=/path/to/sdk ./android/build-apk.sh
 ```
 
 Rebuild it whenever the web app changes; the script runs `bun run build`, copies `dist/` into the
-APK and signs the result with `android/runway.keystore`, so a new APK installs over the old one.
+APK and signs the result with your local `android/runway.keystore`, so a new APK installs over the old one.
 
 ## Deploy to GitHub Pages
 
@@ -112,8 +111,8 @@ runway-cash/
 │   └── privacy.html
 │
 ├── android/                   # the Android app (thin native shell)
-│   ├── build-apk.sh          # bundles dist/ and builds public/runway-cash.apk
-│   ├── runway.keystore       # local signing key, so rebuilds install as updates
+│   ├── build-apk.sh          # bundles dist/ and builds under android/build/
+│   ├── runway.keystore       # local signing key, kept out of Git
 │   └── app/                  # manifest, theme, launcher icon, MainActivity.java
 │
 ├── scripts/

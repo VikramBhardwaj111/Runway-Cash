@@ -11,3 +11,6 @@ Thumbs.db
 .vercel
 .netlify
 android/runway.keystore
+public/runway-cash.apk
+android/build/
+android/app/src/main/assets/www/

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds public/runway-cash.apk - the Runway Cash Android app.
+# Builds android/build/runway-cash.apk - the Runway Cash Android app.
 #
 # The APK is a thin native shell around the built web app: `bun run build` is
 # copied into assets/www and served from https://appassets.androidplatform.net,
@@ -81,7 +81,7 @@ if [ ! -f "android/runway.keystore" ]; then
 fi
 "$APKSIGNER" sign --ks "android/runway.keystore" \
   --ks-pass pass:runwaycash --key-pass pass:runwaycash \
-  --out "$ROOT/public/runway-cash.apk" "$OUT/app-aligned.apk"
-"$APKSIGNER" verify --print-certs "$ROOT/public/runway-cash.apk" | head -3
+  --out "$ROOT/$OUT/runway-cash.apk" "$OUT/app-aligned.apk"
+"$APKSIGNER" verify --print-certs "$ROOT/$OUT/runway-cash.apk" | head -3
 
-echo "== done: public/runway-cash.apk ($(du -h public/runway-cash.apk | cut -f1))"
+echo "== done: $OUT/runway-cash.apk ($(du -h "$OUT/runway-cash.apk" | cut -f1))"

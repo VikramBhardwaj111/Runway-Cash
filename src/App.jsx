@@ -11,7 +11,6 @@ import ConfirmDialog from './components/ui/ConfirmDialog.jsx'
 import Toast from './components/ui/Toast.jsx'
 import Tour, { TOUR_KEY } from './components/tour/Tour.jsx'
 import Footer from './components/layout/Footer.jsx'
-import GetApp from './components/ui/GetApp.jsx'
 import Intro from './components/layout/Intro.jsx'
 import { formatCurrency } from './utils/format.js'
 import { PAGE_LOADERS } from './pages/loadPage.js'
@@ -170,8 +169,6 @@ function Shell() {
       </main>
 
       <Footer />
-
-      <GetApp />
 
       <TransactionModal
         open={txModal.open}
