@@ -26,7 +26,7 @@ const STEPS = [
   },
   {
     tab: 'savings',
-    title: 'Get paid for not spending',
+    title: 'Build a buffer for lean days',
     body: 'Move today’s leftover into Savings. It leaves your spendable balance but stays yours — a buffer for the days that cost more than planned.',
     target: '.save-hero',
   },

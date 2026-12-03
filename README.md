@@ -66,6 +66,20 @@ bun run build    # outputs to dist/
 bun run preview  # serve the production build
 ```
 
+## Android app
+
+`public/runway-cash.apk` is Runway Cash as an Android app: a small native shell with the built
+web app (and this same storage) bundled inside, so it works offline and keeps your data on the
+phone. The site links to it from the bottom-left corner button.
+
+```bash
+# needs JDK 17+ and an Android SDK with platforms;android-34 + build-tools;34.0.0
+JAVA_HOME=/path/to/jdk ANDROID_SDK_ROOT=/path/to/sdk ./android/build-apk.sh
+```
+
+Rebuild it whenever the web app changes; the script runs `bun run build`, copies `dist/` into the
+APK and signs the result with `android/runway.keystore`, so a new APK installs over the old one.
+
 ## Deploy to GitHub Pages
 
 1. Push this project to a GitHub repository (default branch `main`).
@@ -96,6 +110,11 @@ runway-cash/
 │   ├── how-long-will-my-money-last.html
 │   ├── safe-to-spend-calculator.html
 │   └── privacy.html
+│
+├── android/                   # the Android app (thin native shell)
+│   ├── build-apk.sh          # bundles dist/ and builds public/runway-cash.apk
+│   ├── runway.keystore       # local signing key, so rebuilds install as updates
+│   └── app/                  # manifest, theme, launcher icon, MainActivity.java
 │
 ├── scripts/
 │   └── make-icons.ps1         # regenerates the PNG app icons from the logo
